@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f5f5ff;
+  color: #25243a;
+}
+
+/* Main Container */
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+
+  background:
+    radial-gradient(circle at 10% 10%, #e6ddff 0%, transparent 35%),
+    radial-gradient(circle at 90% 90%, #dce9ff 0%, transparent 35%),
+    #f8f8ff;
+}
+
+/* Todo Card */
+.todo-box {
+  width: 100%;
+  max-width: 520px;
+  padding: 38px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ffffff;
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 60px rgba(75, 60, 150, 0.09),
+    0 2px 10px rgba(0, 0, 0, 0.02);
+
+  animation: appear 0.6s ease;
+}
+
+/* Heading */
+h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #282344;
+  margin-bottom: 9px;
+}
+
+p {
+  color: #9290a7;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+/* Input Area */
+.input-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.input-box input {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  padding: 0 17px;
+
+  background: #f8f7ff;
+  border: 1px solid #e9e6f7;
+  border-radius: 12px;
+
+  font-size: 14px;
+  color: #292642;
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.input-box input::placeholder {
+  color: #aaa7bd;
+}
+
+.input-box input:focus {
+  background: white;
+  border-color: #8871ee;
+  box-shadow: 0 0 0 4px rgba(136, 113, 238, 0.10);
+}
+
+/* Add Button */
+.input-box button {
+  min-width: 90px;
+  padding: 0 20px;
+
+  background: linear-gradient(135deg, #8267ec, #a18af7);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.input-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(130, 103, 236, 0.3);
+}
+
+.input-box button:active {
+  transform: scale(0.96);
+}
+
+/* Todo List */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Todo Item */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  padding: 15px 16px;
+
+  background: #fbfaff;
+  border: 1px solid #eeecf8;
+  border-radius: 13px;
+
+  transition: 0.3s;
+  animation: slideIn 0.35s ease;
+}
+
+.todo-item:hover {
+  background: white;
+  border-color: #dcd4ff;
+  transform: translateY(-2px);
+
+  box-shadow: 0 7px 20px rgba(70, 55, 130, 0.06);
+}
+
+.todo-item span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  color: #403d59;
+  overflow-wrap: anywhere;
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+/* Edit */
+.edit {
+  background: #eeeaff;
+  color: #765ce0;
+}
+
+.edit:hover {
+  background: #ddd5ff;
+  transform: translateY(-2px);
+}
+
+/* Delete */
+.delete {
+  background: #fff0f0;
+  color: #e16c79;
+}
+
+.delete:hover {
+  background: #ffe0e3;
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+
+  .container {
+    padding: 15px;
+  }
+
+  .todo-box {
+    padding: 23px 18px;
+    border-radius: 19px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  .input-box {
+    gap: 7px;
+  }
+
+  .input-box button {
+    min-width: 75px;
+    padding: 0 13px;
+  }
+
+  .todo-item {
+    padding: 12px 10px;
+  }
+
+  .actions {
+    gap: 5px;
+  }
+
+  .actions button {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+}
